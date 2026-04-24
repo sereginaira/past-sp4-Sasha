@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Spotlight 4 Grammar Quest | English Game A0-A1</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none; /* avoid accidental selection on buttons */
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9e7b3 0%, #f5c88e 100%);
+            font-family: 'Comic Neue', 'Comic Neue', 'Segoe UI', 'Fredoka One', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* game container */
+        .game-box {
+            max-width: 750px;
+            width: 100%;
+            background: #fffef7;
+            border-radius: 72px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2), 0 0 0 12px #ffecb3;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* header */
+        .game-header {
+            background: #ffb347;
+            background: linear-gradient(135deg, #ff9f4a, #ff7e2e);
+            padding: 20px 30px;
+            color: white;
+            text-shadow: 2px 2px 0 #b45f1b;
+            border-bottom: 6px solid #e0671a;
+        }
+
+        .game-header h1 {
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .game-header h1 span {
+            background: #ffe3b5;
+            padding: 5px 12px;
+            font-size: 1rem;
+            border-radius: 60px;
+            color: #b4510b;
+            text-shadow: none;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 12px;
+            background: #ffd58c;
+            padding: 10px 20px;
+            border-radius: 60px;
+            color: #5a2e0e;
+        }
+
+        /* main quiz area */
+        .quiz-area {
+            padding: 30px 30px 20px;
+        }
+
+        .rule-badge {
+            background: #c7e9fb;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #0066aa;
+            margin-bottom: 20px;
+            border-left: 6px solid #ffaa33;
+        }
+
+        .question-text {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #412f1a;
+            background: #fff3e0;
+            padding: 20px 25px;
+            border-radius: 50px;
+            margin: 10px 0 25px 0;
+            line-height: 1.4;
+            box-shadow: inset 0 -2px 0 #eeddbb, 0 8px 12px rgba(0,0,0,0.05);
+        }
+
+        .options-area {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .opt-btn {
+            background: #fef3e2;
+            border: 3px solid #ffcf9a;
+            border-radius: 60px;
+            padding: 14px 20px;
+            font-size: 1.25rem;
+            font-family: inherit;
+            font-weight: bold;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #3b2a1a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            background: #ffe1b5;
+            border-color: #ffa547;
+            transform: scale(0.98);
+        }
+
+        .prefix {
+            background: #ffbc6e;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            color: white;
+        }
+
+        .feedback {
+            background: #eaf7e6;
+            border-radius: 40px;
+            padding: 18px 22px;
+            margin: 10px 0 20px;
+            border-left: 12px solid #6cc24a;
+            font-size: 1rem;
+            color: #1e4f1a;
+        }
+
+        .next-btn {
+            background: #f5a623;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-family: inherit;
+            color: white;
+            background: linear-gradient(95deg, #fe9e2e, #fc7b1a);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 0 #aa5619;
+        }
+
+        .next-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #aa5619;
+        }
+
+        .next-btn:disabled {
+            opacity: 0.5;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .restart-btn {
+            background: #4e6e5e;
+            margin-top: 15px;
+            background: linear-gradient(95deg, #6c8b76, #4a6b5a);
+            box-shadow: 0 5px 0 #2e4a3a;
+        }
+
+        footer {
+            text-align: center;
+            background: #ffefcf;
+            padding: 15px;
+            font-size: 0.8rem;
+            color: #a5672e;
+        }
+
+        .correct-highlight {
+            background: #c8f0c1;
+            border-color: #3baa2a;
+        }
+
+        .wrong-highlight {
+            background: #ffe0db;
+            border-color: #e6674b;
+        }
+
+        @media (max-width: 550px) {
+            .question-text {
+                font-size: 1.4rem;
+                padding: 15px;
+            }
+            .opt-btn {
+                font-size: 1rem;
+                padding: 10px 15px;
+            }
+            .game-box {
+                border-radius: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-box" id="gameRoot">
+    <div class="game-header">
+        <h1>✨ GRAMMAR CIRCUS ✨ <span>Spotlight 4</span></h1>
+        <div class="stats">
+            <span>🎯 Score: <span id="scoreValue">0</span></span>
+            <span>📋 Question: <span id="qCounter">1</span> / <span id="totalQ"></span></span>
+        </div>
+    </div>
+
+    <div class="quiz-area" id="quizArea">
+        <!-- dynamic content -->
+        <div id="ruleBadge" class="rule-badge">⭐ Loading fun rules...</div>
+        <div class="question-text" id="questionText">...</div>
+        <div class="options-area" id="optionsContainer"></div>
+        <div id="feedbackArea" class="feedback">💡 Choose an answer! Read the rule explanation.</div>
+        <button id="nextButton" class="next-btn">➡ NEXT QUESTION</button>
+        <button id="restartButton" class="next-btn restart-btn">🔄 PLAY AGAIN</button>
+    </div>
+    <footer>🌸 Each rule has 12+ questions + explanations. Learn & play! 🌸</footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 1. WAS / WERE  (past simple of to be)  12 questions
+    // 2. DID questions (past simple questions) 12 questions
+    // 3. GOING TO (future plans)  12 questions
+    // 4. PRESENT SIMPLE (habits / routines) 12 questions
+    // 5. PAST SIMPLE actions (regular + irregular + negative) 12 questions
+    // TOTAL 60 questions. Every rule has >10 questions and explanations given.
+    // --------------------------------------------------------------
+
+    const QUESTIONS = [];
+
+    // ----- RULE 1: WAS / WERE (to be in past) -----
+    const wasWereList = [
+        { text: "My grandmother ... a good doctor.", options: ["was", "were", "is"], correct: 0, rule: "was/were", explanation: "✅ 'was' = singular (I, he, she, it). Grandmother = she → was." },
+        { text: "My parents ... at the museum yesterday.", options: ["was", "were", "are"], correct: 1, rule: "was/were", explanation: "✅ 'were' = plural (you, we, they). Parents = they → were." },
+        { text: "The cat ... on the sofa last night.", options: ["were", "was", "is"], correct: 1, rule: "was/were", explanation: "✅ Cat (it) → singular → 'was'." },
+        { text: "We ... at home last Sunday.", options: ["was", "were", "are"], correct: 1, rule: "was/were", explanation: "✅ We = plural → were." },
+        { text: "I ... very tired after school yesterday.", options: ["were", "was", "am"], correct: 1, rule: "was/were", explanation: "✅ I + was (past simple of 'to be')." },
+        { text: "You ... my best friend in primary school.", options: ["was", "were", "are"], correct: 1, rule: "was/were", explanation: "✅ You (singular/plural) always take 'were' in past." },
+        { text: "The books ... on the table an hour ago.", options: ["was", "were", "is"], correct: 1, rule: "was/were", explanation: "✅ books (plural) → were." },
+        { text: "She ... born in 2010.", options: ["were", "was", "is"], correct: 1, rule: "was/were", explanation: "✅ she → was." },
+        { text: "There ... a lot of snow last winter.", options: ["were", "was", "are"], correct: 1, rule: "was/were", explanation: "✅ 'a lot of snow' uncountable singular → was." },
+        { text: "There ... many flowers in the garden.", options: ["was", "were", "is"], correct: 1, rule: "was/were", explanation: "✅ 'many flowers' plural → were." },
+        { text: "Tom and Jerry ... famous cartoon characters.", options: ["was", "were", "is"], correct: 1, rule: "was/were", explanation: "✅ They (Tom & Jerry) plural → were." },
+        { text: "The film ... very interesting, we loved it.", options: ["were", "was", "are"], correct: 1, rule: "was/were", explanation: "✅ Film (it) singular → was." }
+    ];
+
+    // ----- RULE 2: DID QUESTIONS (base form after did) -----
+    const didQuestionsList = [
+        { text: "Did your grandmother ... you to read?", options: ["teach", "taught", "teaching"], correct: 0, rule: "Did + base verb", explanation: "🎯 After 'Did' always use the base form (infinitive). 'teach' is correct." },
+        { text: "Did she ... in a hospital last year?", options: ["works", "work", "worked"], correct: 1, rule: "Did + base verb", explanation: "🎯 'Did' already shows past → main verb = base form 'work'." },
+        { text: "Did they ... to the birthday party?", options: ["came", "come", "coming"], correct: 1, rule: "Did + base verb", explanation: "🎯 'come' is base form. 'Did come' not 'came'." },
+        { text: "Did your brother ... his homework yesterday?", options: ["did", "do", "does"], correct: 1, rule: "Did + base verb", explanation: "✅ 'do' is the base. Did + do = correct." },
+        { text: "Did the dog ... all the meat?", options: ["ate", "eat", "eaten"], correct: 1, rule: "Did + base verb", explanation: "✅ Base verb 'eat'. Did + eat = past question." },
+        { text: "Did you ... a new phone last week?", options: ["buy", "bought", "buying"], correct: 0, rule: "Did + base verb", explanation: "✅ 'buy' is right after did." },
+        { text: "Did he ... the correct answer?", options: ["knew", "know", "knows"], correct: 1, rule: "Did + base verb", explanation: "✅ 'know' (base) → Did know? Perfect!" },
+        { text: "Did she ... a beautiful song at the concert?", options: ["sang", "sing", "sung"], correct: 1, rule: "Did + base verb", explanation: "✅ 'sing' base form." },
+        { text: "Did your friends ... football yesterday?", options: ["played", "play", "plays"], correct: 1, rule: "Did + base verb", explanation: "✅ After 'Did' → play (no -ed)." },
+        { text: "Did the teacher ... the students with math?", options: ["helped", "help", "helps"], correct: 1, rule: "Did + base verb", explanation: "✅ 'help' is correct base form." },
+        { text: "Did they ... for the English test?", options: ["studied", "study", "studies"], correct: 1, rule: "Did + base verb", explanation: "✅ did study, not studied." },
+        { text: "Did she ... her room yesterday morning?", options: ["clean", "cleaned", "cleans"], correct: 0, rule: "Did + base verb", explanation: "✅ 'clean' (base) correct." }
+    ];
+
+    // ----- RULE 3: BE GOING TO (future plans) -----
+    const goingToList = [
+        { text: "She ... going to learn English next year.", options: ["am", "is", "are"], correct: 1, rule: "to be + going to", explanation: "🔮 She + is going to → future plan." },
+        { text: "They ... going to visit a farm tomorrow.", options: ["is", "am", "are"], correct: 2, rule: "to be + going to", explanation: "🔮 They (plural) → are going to." },
+        { text: "I ... going to make a chocolate cake.", options: ["is", "am", "are"], correct: 1, rule: "to be + going to", explanation: "🔮 I am going to → correct." },
+        { text: "My dad ... going to fix the car.", options: ["are", "is", "am"], correct: 1, rule: "to be + going to", explanation: "🔮 Dad (he) → is going to." },
+        { text: "We ... going to have a picnic in the park.", options: ["is", "am", "are"], correct: 2, rule: "to be + going to", explanation: "🔮 We → are going to." },
+        { text: "The children ... going to go to the zoo.", options: ["is", "am", "are"], correct: 2, rule: "to be + going to", explanation: "🔮 children (they) → are." },
+        { text: "He ... not going to be late for school.", options: ["are", "is", "am"], correct: 1, rule: "to be + going to", explanation: "🔮 He is not going to → negative future." },
+        { text: "... you going to stay at home tonight?", options: ["Is", "Am", "Are"], correct: 2, rule: "to be + going to", explanation: "🔮 Question: Are you going to...?" },
+        { text: "... she going to buy a new dress?", options: ["Are", "Is", "Am"], correct: 1, rule: "to be + going to", explanation: "🔮 Is she going to...? Yes!" },
+        { text: "It ... going to be sunny tomorrow.", options: ["are", "am", "is"], correct: 2, rule: "to be + going to", explanation: "🔮 It → is." },
+        { text: "My friends ... going to play board games.", options: ["is", "am", "are"], correct: 2, rule: "to be + going to", explanation: "🔮 My friends = they → are." },
+        { text: "The cat ... going to catch a mouse!", options: ["are", "am", "is"], correct: 2, rule: "to be + going to", explanation: "🔮 Cat (it) → is going to." }
+    ];
+
+    // ----- RULE 4: PRESENT SIMPLE (habits, routines, 3rd person -s) -----
+    const presentSimpleList = [
+        { text: "She ... (cook) every evening.", options: ["cook", "cooks", "cooking"], correct: 1, rule: "Present Simple", explanation: "🍳 She (3rd person) → add -s: cooks." },
+        { text: "He ... (like) pizza a lot.", options: ["like", "likes", "liking"], correct: 1, rule: "Present Simple", explanation: "🍕 He → likes (verb + s)." },
+        { text: "They ... (go) to school by bus every day.", options: ["goes", "go", "going"], correct: 1, rule: "Present Simple", explanation: "🚌 They (plural) → go (no s)." },
+        { text: "I ... (read) a book every night.", options: ["reads", "read", "reading"], correct: 1, rule: "Present Simple", explanation: "📚 I + read (base form)." },
+        { text: "My mother ... (work) in an office.", options: ["work", "works", "working"], correct: 1, rule: "Present Simple", explanation: "👩‍💼 Mother (she) → works." },
+        { text: "The dog ... (bark) loudly at strangers.", options: ["bark", "barks", "barking"], correct: 1, rule: "Present Simple", explanation: "🐕 Dog (it) → barks." },
+        { text: "We ... (play) tennis on Saturdays.", options: ["plays", "play", "playing"], correct: 1, rule: "Present Simple", explanation: "🎾 We → play." },
+        { text: "It ... (rain) a lot in autumn.", options: ["rain", "rains", "raining"], correct: 1, rule: "Present Simple", explanation: "☔ It → rains (3rd person singular)." },
+        { text: "Tom ... (do) his homework in his room.", options: ["do", "does", "doing"], correct: 1, rule: "Present Simple", explanation: "📖 Tom (he) → does (do changes to does)." },
+        { text: "She ... (not / like) spiders.", options: ["don't like", "doesn't like", "not like"], correct: 1, rule: "Present Simple negative", explanation: "🕷️ She + doesn't + base form 'like'." },
+        { text: "... your sister watch TV every day?", options: ["Do", "Does", "Is"], correct: 1, rule: "Present Simple question", explanation: "❓ Sister (she) → Does + watch." },
+        { text: "My brother ... (study) hard every evening.", options: ["studies", "studys", "study"], correct: 0, rule: "Present Simple", explanation: "📘 He studies (y → ies)." }
+    ];
+
+    // ----- RULE 5: PAST SIMPLE (positive regular/irregular & negative with didn't) -----
+    const pastSimpleList = [
+        { text: "She ... (cook) dinner yesterday.", options: ["cooks", "cooked", "cook"], correct: 1, rule: "Past Simple +ed", explanation: "🍲 Regular verb cook → cooked (past)." },
+        { text: "He ... (go) to the cinema last night.", options: ["goed", "went", "goes"], correct: 1, rule: "Past Simple irregular", explanation: "🎬 go → went (irregular)." },
+        { text: "They ... (buy) a new house last year.", options: ["buyed", "bought", "buys"], correct: 1, rule: "Past Simple irregular", explanation: "🏠 buy → bought." },
+        { text: "I ... (see) a beautiful rainbow yesterday.", options: ["seed", "saw", "seen"], correct: 1, rule: "Past Simple irregular", explanation: "🌈 see → saw." },
+        { text: "We ... (have) a test on Monday morning.", options: ["had", "haved", "has"], correct: 0, rule: "Past Simple irregular", explanation: "📝 have → had." },
+        { text: "The girl ... (drink) all the milk.", options: ["drinked", "drank", "drinks"], correct: 1, rule: "Past Simple irregular", explanation: "🥛 drink → drank." },
+        { text: "My dad ... (drive) to work yesterday.", options: ["drived", "drove", "drives"], correct: 1, rule: "Past Simple irregular", explanation: "🚗 drive → drove." },
+        { text: "She ... (not / finish) her homework last night.", options: ["didn't finished", "didn't finish", "not finish"], correct: 1, rule: "Past Simple negative", explanation: "🚫 didn't + base form (finish)." },
+        { text: "He ... (not / play) tennis last week.", options: ["didn't played", "didn't play", "not played"], correct: 1, rule: "Past Simple negative", explanation: "🎾 didn't + play." },
+        { text: "They ... (visit) their grandparents last summer.", options: ["visitted", "visited", "visits"], correct: 1, rule: "Past Simple regular", explanation: "🏡 visit → visited." },
+        { text: "I ... (eat) an apple for a snack.", options: ["eated", "ate", "eaten"], correct: 1, rule: "Past Simple irregular", explanation: "🍎 eat → ate." },
+        { text: "We ... (take) a lot of photos at the party.", options: ["taked", "took", "taken"], correct: 1, rule: "Past Simple irregular", explanation: "📸 take → took." }
+    ];
+
+    // merge all questions
+    function pushAll(target, arr, categoryLabel) {
+        arr.forEach(q => {
+            target.push({
+                text: q.text,
+                options: q.options,
+                correctIndex: q.correct,
+                ruleTitle: q.rule,
+                explanation: q.explanation,
+                category: categoryLabel
+            });
+        });
+    }
+
+    pushAll(QUESTIONS, wasWereList, "⭐ WAS / WERE");
+    pushAll(QUESTIONS, didQuestionsList, "❓ DID + base verb");
+    pushAll(QUESTIONS, goingToList, "🔮 TO BE GOING TO");
+    pushAll(QUESTIONS, presentSimpleList, "📅 PRESENT SIMPLE");
+    pushAll(QUESTIONS, pastSimpleList, "⏪ PAST SIMPLE");
+
+    // Verify each rule has at least 10 questions (we have exactly 12 each)
+    // console.log(QUESTIONS.length); // 60
+    // --------------------------------------------------------------
+
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let selectedAnswerIndex = null;
+
+    // DOM elements
+    const questionTextEl = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedbackArea = document.getElementById("feedbackArea");
+    const nextBtn = document.getElementById("nextButton");
+    const restartBtn = document.getElementById("restartButton");
+    const scoreSpan = document.getElementById("scoreValue");
+    const qCounterSpan = document.getElementById("qCounter");
+    const totalQSpan = document.getElementById("totalQ");
+    const ruleBadge = document.getElementById("ruleBadge");
+
+    totalQSpan.innerText = QUESTIONS.length;
+
+    function updateStats() {
+        scoreSpan.innerText = score;
+        qCounterSpan.innerText = currentIndex + 1;
+    }
+
+    function loadQuestion() {
+        answered = false;
+        selectedAnswerIndex = null;
+        const q = QUESTIONS[currentIndex];
+        if (!q) return;
+
+        // update rule badge
+        ruleBadge.innerHTML = `📖 ${q.ruleTitle}  |  ${q.category}`;
+
+        questionTextEl.innerText = q.text;
+        // generate options
+        optionsContainer.innerHTML = "";
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "opt-btn";
+            const prefixSpan = document.createElement("span");
+            prefixSpan.className = "prefix";
+            prefixSpan.innerText = String.fromCharCode(65+idx); // A, B, C
+            const textSpan = document.createElement("span");
+            textSpan.innerText = opt;
+            btn.appendChild(prefixSpan);
+            btn.appendChild(textSpan);
+            btn.addEventListener("click", () => handleAnswer(idx, btn));
+            optionsContainer.appendChild(btn);
+        });
+
+        // reset feedback to default (clear previous colors)
+        feedbackArea.innerHTML = "💡 Choose an answer! Read the rule explanation after.";
+        feedbackArea.style.background = "#eaf7e6";
+        feedbackArea.style.borderLeftColor = "#6cc24a";
+
+        // enable all option buttons (disabled states removed)
+        document.querySelectorAll(".opt-btn").forEach(btn => {
+            btn.disabled = false;
+            btn.classList.remove("correct-highlight", "wrong-highlight");
+        });
+        nextBtn.disabled = true;
+        updateStats();
+    }
+
+    function handleAnswer(selectedIdx, btnElement) {
+        if (answered) return;
+        const currentQ = QUESTIONS[currentIndex];
+        const isCorrect = (selectedIdx === currentQ.correctIndex);
+        if (isCorrect) {
+            score++;
+            scoreSpan.innerText = score;
+            feedbackArea.innerHTML = `🎉 CORRECT! 🎉<br><strong>${currentQ.explanation}</strong><br>✨ Rule: ${currentQ.ruleTitle}`;
+            feedbackArea.style.background = "#d9ffcc";
+            feedbackArea.style.borderLeftColor = "#2b8c1a";
+            // highlight correct button
+            btnElement.classList.add("correct-highlight");
+        } else {
+            const correctAnswerText = currentQ.options[currentQ.correctIndex];
+            feedbackArea.innerHTML = `❌ OOPS! Not this time.<br>✅ Right answer: "${correctAnswerText}".<br>📘 ${currentQ.explanation}<br>⭐ ${currentQ.ruleTitle}`;
+            feedbackArea.style.background = "#ffe1db";
+            feedbackArea.style.borderLeftColor = "#e6674b";
+            btnElement.classList.add("wrong-highlight");
+            // also highlight correct option for learning
+            const allBtns = document.querySelectorAll(".opt-btn");
+            allBtns.forEach((btn, idx) => {
+                if (idx === currentQ.correctIndex) {
+                    btn.classList.add("correct-highlight");
+                }
+            });
+        }
+        answered = true;
+        // disable all option buttons
+        document.querySelectorAll(".opt-btn").forEach(btn => {
+            btn.disabled = true;
+        });
+        nextBtn.disabled = false;
+    }
+
+    function nextQuestion() {
+        if (!answered) return;
+        if (currentIndex + 1 < QUESTIONS.length) {
+            currentIndex++;
+            loadQuestion();
+        } else {
+            // GAME FINISHED
+            const total = QUESTIONS.length;
+            const percent = Math.round((score / total) * 100);
+            feedbackArea.innerHTML = `🏆 GAME COMPLETE! 🏆<br>Your score: ${score} / ${total} (${percent}%)<br>🎓 You are a GRAMMAR CHAMPION! 🌟<br>Click "PLAY AGAIN" to practice more.`;
+            feedbackArea.style.background = "#fff0b5";
+            feedbackArea.style.borderLeftColor = "#ffa500";
+            optionsContainer.innerHTML = "";
+            questionTextEl.innerText = "🌟 Amazing work! 🌟";
+            nextBtn.disabled = true;
+            ruleBadge.innerHTML = "🏁 FINISH LINE 🏁";
+            // disable answers already
+        }
+    }
+
+    function restartGame() {
+        currentIndex = 0;
+        score = 0;
+        answered = false;
+        loadQuestion();
+        updateStats();
+        nextBtn.disabled = true;
+        // reset feedback style
+        feedbackArea.style.background = "#eaf7e6";
+        feedbackArea.style.borderLeftColor = "#6cc24a";
+    }
+
+    nextBtn.addEventListener("click", nextQuestion);
+    restartBtn.addEventListener("click", () => {
+        restartGame();
+    });
+
+    // initial load
+    loadQuestion();
+</script>
+</body>
+</html>
